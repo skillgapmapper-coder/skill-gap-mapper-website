@@ -42,13 +42,26 @@ static std::string esc(const std::string& s) {
 }
 static std::string json(const std::string& s) { return "\"" + esc(s) + "\""; }
 static std::string number(double n) { std::ostringstream o; o.setf(std::ios::fixed); o.precision(2); o << n; return o.str(); }
+static std::string urlDecode(const std::string& value) {
+    std::string out;
+    for (size_t i = 0; i < value.size(); ++i) {
+        if (value[i] == '%' && i + 2 < value.size()) {
+            char hex[3] = { value[i + 1], value[i + 2], '\0' };
+            char* end = nullptr;
+            long decoded = std::strtol(hex, &end, 16);
+            if (end && *end == '\0') { out += static_cast<char>(decoded); i += 2; continue; }
+        }
+        out += value[i] == '+' ? ' ' : value[i];
+    }
+    return out;
+}
 static std::string param(const std::string& path, const std::string& key) {
     auto q = path.find('?'); if (q == std::string::npos) return "";
     std::string query = path.substr(q + 1);
     std::stringstream ss(query); std::string item;
     while (std::getline(ss, item, '&')) {
         auto p = item.find('=');
-        if (p != std::string::npos && item.substr(0,p) == key) return item.substr(p+1);
+        if (p != std::string::npos && urlDecode(item.substr(0,p)) == key) return urlDecode(item.substr(p+1));
     }
     return "";
 }

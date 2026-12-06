@@ -1,14 +1,124 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skill Gap Mapper | Equity Intelligence</title><link rel="stylesheet" href="/style.css"></head>
-<body><aside class="sidebar"><div class="brand"><div class="logo">SG</div><div><b>SkillGap</b><small>Equity Intelligence</small></div></div>
-<nav><button class="nav active" data-page="overview">▦ <span>Overview</span></button><button class="nav" data-page="students">♙ <span>Students</span></button><button class="nav" data-page="ranking">◈ <span>Equity ranking</span></button><button class="nav" data-page="roadmap">⌁ <span>Learning roadmap</span></button></nav>
-<div class="side-note"><span class="dot"></span> C++ analytics engine online</div></aside>
-<main><header><div><p class="eyebrow">ACADEMIC INTELLIGENCE PLATFORM</p><h1 id="page-title">Overview</h1></div><div class="header-right"><span class="status">● Live local data</span><div class="avatar">SG</div></div></header>
-<section id="overview" class="page active"><div class="intro"><div><h2>Understand the skills gap.<br><em>Prioritise opportunity.</em></h2><p>Measure student readiness and direct support to colleges with the greatest need.</p></div><div class="intro-mark">✳</div></div>
-<div class="metrics"><article class="metric"><span>Total students</span><strong id="m-students">—</strong><small>Across loaded colleges</small></article><article class="metric"><span>Colleges assessed</span><strong id="m-colleges">—</strong><small>Using current sample data</small></article><article class="metric"><span>Average role match</span><strong id="m-match">—</strong><small>Demand Graph strategy</small></article><article class="metric accent"><span>Highest support priority</span><strong id="m-priority">—</strong><small>Highest Opportunity Gap Index</small></article></div>
-<div class="panel"><div class="panel-head"><div><h3>College opportunity ranking</h3><p>Higher OGI means a greater need for support.</p></div><button class="text-btn" data-go="ranking">View full ranking ↗</button></div><div id="preview-ranking" class="ranking-list"></div></div></section>
-<section id="students" class="page"><div class="section-head"><div><h2>Student skill analysis</h2><p>Review readiness against each student's target job role.</p></div><input id="student-search" class="search" placeholder="Search students..."></div><div class="panel table-wrap"><table><thead><tr><th>Student</th><th>College</th><th>Target role</th><th>Match score</th><th>Skill gap</th><th></th></tr></thead><tbody id="students-table"></tbody></table></div><div id="student-detail" class="panel detail hidden"></div></section>
-<section id="ranking" class="page"><div class="section-head"><div><h2>Opportunity Gap Index</h2><p>A need-based priority ranking, not a college quality ranking.</p></div></div><div class="callout">ⓘ OGI combines student skill gaps, faculty load, lab shortage, placement shortfall and rural context. Small samples are flagged as low confidence.</div><div class="panel table-wrap"><table><thead><tr><th>Rank</th><th>College</th><th>Students</th><th>Average gap</th><th>OGI</th><th>Confidence</th></tr></thead><tbody id="ranking-table"></tbody></table></div></section>
-<section id="roadmap" class="page"><div class="section-head"><div><h2>Personal learning roadmap</h2><p>Build a prerequisite-aware plan from the current student profile.</p></div></div><div class="panel form-panel"><label>Select student<select id="roadmap-student"></select></label><label>Learning time budget (hours)<input id="budget" type="number" min="1" max="500" value="80"></label><button id="make-roadmap" class="primary">Generate roadmap</button></div><div id="roadmap-result"></div></section>
-<footer>Curriculum-to-Industry Skill Gap Mapper with Equity Index <span>Powered by C++17 · Existing CSV dataset</span></footer></main><script src="/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>SkillGap — Equity Intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="RV University — SkillGap home">
+      <img class="college-logo-sidebar" src="/rv-university-logo.webp" alt="RV University logo">
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="navigation">
+      <button class="nav active" data-page="overview"><span class="nav-icon">⌂</span> Overview</button>
+      <button class="nav" data-page="students"><span class="nav-icon">♙</span> Students</button>
+      <button class="nav" data-page="ranking"><span class="nav-icon">◈</span> Equity ranking</button>
+      <button class="nav" data-page="roadmap"><span class="nav-icon">⌁</span> Learning roadmap</button>
+      <button class="nav" data-page="assessment"><span class="nav-icon">✓</span> Skill assessment</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="engine-status"><i></i><span><b>C++ engine online</b><small>Local dataset connected</small></span></div>
+      <div class="sidebar-foot">CURRICULUM-TO-INDUSTRY<br>SKILL GAP MAPPER · C++17</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle menu">☰</button>
+        <img class="college-logo-header" src="/rv-university-logo.webp" alt="RV University logo">
+        <div><div class="eyebrow">ACADEMIC INTELLIGENCE PLATFORM</div><h1 id="page-title">Overview</h1></div>
+      </div>
+      <div class="top-actions">
+        <span class="live-pill"><i></i> LIVE DATA</span>
+        <button class="icon-btn" id="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">☼</button>
+        <div class="user-chip"><span>SG</span><div><b>Workspace</b><small>Administrator view</small></div></div>
+      </div>
+    </header>
+
+    <section id="overview" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-kicker">INSIGHT THAT DRIVES OPPORTUNITY</div>
+          <h2>Make skills visible.<br><em>Make opportunity equitable.</em></h2>
+          <p>Understand student readiness, identify curriculum gaps and prioritise support where it can make the biggest difference.</p>
+          <button class="hero-button" data-go="ranking">Explore equity ranking <span>↗</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">SG</div><span class="float-tag tag-a">SKILLS</span><span class="float-tag tag-b">EQUITY</span><span class="float-tag tag-c">INSIGHT</span></div>
+      </div>
+
+      <div class="section-title"><div><span class="eyebrow">YOUR DATA AT A GLANCE</span><h2>Performance overview</h2></div><button class="outline-btn" id="refresh-btn">↻ Refresh data</button></div>
+      <div class="metrics">
+        <article class="metric"><div class="metric-top"><span>Total students</span><span class="metric-icon blue">♙</span></div><strong id="m-students">—</strong><small>Across loaded colleges</small></article>
+        <article class="metric"><div class="metric-top"><span>Colleges assessed</span><span class="metric-icon violet">⌂</span></div><strong id="m-colleges">—</strong><small>Institutions in dataset</small></article>
+        <article class="metric"><div class="metric-top"><span>Average role match</span><span class="metric-icon green">↗</span></div><strong id="m-match">—</strong><small>Demand Graph Match strategy</small></article>
+        <article class="metric priority-metric"><div class="metric-top"><span>Highest support priority</span><span class="metric-icon amber">✦</span></div><strong id="m-priority">—</strong><small>Highest Opportunity Gap Index</small></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><span class="eyebrow">NEED-BASED PRIORITISATION</span><h3>College opportunity ranking</h3><p>Higher OGI indicates a greater support need.</p></div><button class="link-btn" data-go="ranking">Full ranking ↗</button></div>
+          <div id="overview-ranking" class="ranking-chart"><div class="loading">Loading college analysis…</div></div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="panel-heading"><div><span class="eyebrow">QUICK INSIGHTS</span><h3>What the data says</h3></div><span class="insight-spark">✳</span></div>
+          <div id="quick-insights" class="insight-list"><div class="loading">Preparing insights…</div></div>
+          <div class="data-note"><span>ⓘ</span><p>Results are based on the currently loaded dataset and scoring strategy. Review sample confidence before interpreting college comparisons.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="students" class="page">
+      <div class="page-intro"><div><span class="eyebrow">STUDENT READINESS</span><h2>Student skill analysis</h2><p>Search, filter and inspect each student's readiness against their target job role.</p></div><button class="primary-btn" id="export-students">⇩ Export students CSV</button></div>
+      <div class="panel filters-panel">
+        <label class="search-wrap"><span>⌕</span><input id="student-search" type="search" placeholder="Search name, college or role…"></label>
+        <select id="college-filter" aria-label="Filter by college"><option value="">All colleges</option></select>
+        <select id="role-filter" aria-label="Filter by target role"><option value="">All target roles</option></select>
+        <select id="student-sort" aria-label="Sort students"><option value="name">Sort: Name</option><option value="score-desc">Highest match</option><option value="score-asc">Lowest match</option><option value="gap-desc">Largest skill gap</option></select>
+      </div>
+      <div class="table-meta"><span id="student-count">Loading students…</span><span>Choose “View report” for skill-level detail</span></div>
+      <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>COLLEGE</th><th>TARGET ROLE</th><th>ROLE MATCH</th><th>SKILL GAP</th><th></th></tr></thead><tbody id="students-table"><tr><td colspan="6" class="empty-cell">Loading student records…</td></tr></tbody></table></div></div>
+      <div id="student-detail" class="panel detail-panel hidden"></div>
+    </section>
+
+    <section id="ranking" class="page">
+      <div class="page-intro"><div><span class="eyebrow">EQUITY & RESOURCE ALLOCATION</span><h2>Opportunity Gap Index</h2><p>A need-based support ranking — not a ranking of college quality.</p></div><button class="primary-btn" id="export-ranking">⇩ Export ranking CSV</button></div>
+      <div class="callout"><span>ⓘ</span><p><b>How to read this:</b> OGI combines student skill gaps, faculty load, lab shortage, placement shortfall and rural context. Colleges with small student samples are flagged as low confidence.</p></div>
+      <div class="panel filters-panel ranking-filters"><label class="search-wrap"><span>⌕</span><input id="ranking-search" type="search" placeholder="Find a college…"></label><select id="ranking-sort"><option value="rank">Sort: Priority rank</option><option value="ogi-desc">Highest OGI</option><option value="ogi-asc">Lowest OGI</option><option value="gap-desc">Largest average gap</option></select></div>
+      <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>RANK</th><th>COLLEGE</th><th>STUDENTS</th><th>AVERAGE GAP</th><th>OPPORTUNITY GAP INDEX</th><th>CONFIDENCE</th></tr></thead><tbody id="ranking-table"><tr><td colspan="6" class="empty-cell">Loading college ranking…</td></tr></tbody></table></div></div>
+      <p class="footnote">OGI is a prioritisation aid. Validate source data and local context before making funding or policy decisions.</p>
+    </section>
+
+    <section id="roadmap" class="page">
+      <div class="page-intro"><div><span class="eyebrow">PERSONALISED SKILL DEVELOPMENT</span><h2>Learning roadmap</h2><p>Generate a prerequisite-aware learning plan using the existing C++ roadmap optimiser.</p></div></div>
+      <div class="panel roadmap-config">
+        <div class="roadmap-icon">⌁</div><div class="roadmap-form">
+          <label>SELECT STUDENT<select id="roadmap-student"><option value="">Loading students…</option></select></label>
+          <label>LEARNING TIME BUDGET (HOURS)<input id="budget" type="number" min="1" max="500" value="80"></label>
+          <button id="make-roadmap" class="primary-btn">Generate learning plan <span>→</span></button>
+        </div>
+      </div>
+      <div id="roadmap-result"><div class="roadmap-empty"><div>✧</div><h3>Your learning plan will appear here</h3><p>Select a student and time budget, then generate a roadmap.</p></div></div>
+    </section>
+    <section id="assessment" class="page">
+      <div class="page-intro"><div><span class="eyebrow">KNOWLEDGE VALIDATION</span><h2>Student skill assessment</h2><p>Run an MCQ and practical assessment to estimate demonstrated knowledge and reveal topic-level gaps.</p></div></div>
+      <div class="callout"><span>ⓘ</span><p><b>Assessment note:</b> Results estimate knowledge demonstrated in this short test. Practical answers are checked against a transparent keyword/rule rubric and should be reviewed by a teacher before high-stakes decisions.</p></div>
+      <div class="panel assessment-setup">
+        <label>SELECT STUDENT<select id="assessment-student"><option value="">Choose a student</option></select></label>
+        <label>ASSESSMENT TYPE<select id="assessment-mode"><option value="both">MCQ + Practical</option><option value="mcq">MCQ only</option><option value="practical">Practical only</option></select></label>
+        <button class="primary-btn" id="start-assessment">Start assessment →</button>
+      </div>
+      <div id="assessment-workspace"><div class="roadmap-empty"><div>✓</div><h3>Your assessment will appear here</h3><p>Select a student and assessment type to begin.</p></div></div>
+      <div id="assessment-result"></div>
+    </section>
+
+    <footer><span>Skill Gap Mapper with Equity Index</span><span>Powered by C++17 · Existing CSV dataset</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -88,3 +88,28 @@ The server is a lightweight development server intended for local demos, not
 public production hosting. It currently exposes dashboard, student list,
 individual student analysis and roadmap endpoints. The current sample data
 is fictional; replace it with authorised real data before drawing conclusions.
+
+
+## Website upgrade (December 2026)
+
+The web interface now includes a responsive dashboard, college OGI chart, quick insights,
+student search and filters, sortable student and college tables, student skill detail reports,
+CSV exports, a light/dark theme switch, and an interactive checklist for generated roadmap steps.
+The website continues to use the existing C++17 backend and the same `data/*.csv` files.
+
+The web server also URL-decodes query parameters so student names containing spaces can be
+looked up correctly. The roadmap progress checklist is a browser-side convenience; it does
+not change the underlying CSV records or save completion to the C++ backend.
+
+Build and run on Windows with MSYS2 UCRT64:
+
+```bash
+make web
+./skillgap_web.exe data web 8080
+```
+
+Open `http://localhost:8080`. Keep the terminal open while using the website.
+
+## Student skill assessment (MCQ + practical)
+
+The web dashboard includes a student assessment page with MCQ and practical task modes. It reports an overall demonstrated-knowledge score, topic-level scores, and priority review areas. Assessment results are saved in the browser's local storage on the device used to take the test. Practical responses are checked with a small transparent rule/keyword rubric; they are screening estimates and should be reviewed by an instructor. They do not replace the existing C++ role-match or Opportunity Gap Index calculations.
