@@ -1,0 +1,7 @@
+# Fictional sample colleges. Replace with real data.
+# studentsPerFaculty: higher is worse. labScore/placementRate: 0..1 (higher is better). rural: 1 = rural.
+id,name,studentsPerFaculty,labScore,placementRate,rural
+C1,Hillview Govt Engineering College,44,0.22,0.26,1
+C2,Riverbank Rural Institute,41,0.25,0.28,1
+C3,Metro Engineering College,26,0.55,0.55,0
+C4,Summit Institute of Technology,15,0.90,0.88,0

@@ -1,0 +1,21 @@
+# Hand-labelled sample for validating TopicMatcher: syllabus text, expected skills (;-separated; empty = none)
+text,expected
+Introduction to Data Structures and Algorithms,dsa
+Object-oriented programming concepts using Java,oop;java
+Relational databases and DBMS fundamentals,sql
+Version control with Git and GitHub,git
+Cloud computing basics on AWS,cloud
+Operating Systems: processes and scheduling,os
+Computer Networks and the TCP/IP model,networking
+Building responsive pages with HTML and CSS,html css
+Client-side scripting using JS,javascript
+Probability and statistics for engineers,statistics
+Matrices and vector spaces,linear algebra
+Introduction to ML,machine learning
+Unit testing with JUnit,testing
+Shell scripting on Unix,linux
+Technical writing and presentation skills,communication
+Microservices and containerization,docker
+Compiler design principles,
+Digital electronics,
+Engineering mathematics,

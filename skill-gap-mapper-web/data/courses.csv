@@ -1,0 +1,45 @@
+# college,code,title,type(theory|lab|elective),topics as skill:level;... (aliases are normalised)
+college,code,title,type,topics
+C1,C1-CS101,Programming in C,theory,c:2
+C1,C1-CS102,Data Structures,theory,Data Structures:2
+C1,C1-CS103,Database Management Systems,theory,DBMS:2
+C1,C1-CS104,Operating Systems,theory,Operating Systems:2
+C1,C1-CS105,Computer Networks,theory,Computer Networks:2
+C1,C1-CS106,OOP with Java,theory,Object Oriented Programming:2;java:2
+C1,C1-CS107,C Programming Lab,lab,c:3
+C1,C1-CS108,Web Technology,elective,HTML:1;CSS:1
+C2,C2-CS101,Programming in C,theory,c:2
+C2,C2-CS102,Data Structures,theory,Data Structures:1
+C2,C2-CS103,Database Management Systems,theory,DBMS:1
+C2,C2-CS104,Operating Systems,theory,Operating Systems:2
+C2,C2-CS105,Computer Networks,theory,Computer Networks:1
+C2,C2-CS106,OOP with Java,theory,oop:1;java:1
+C2,C2-CS107,Programming Lab,lab,c:2
+C3,C3-CS101,Programming in C and C++,theory,c:2;cpp:2
+C3,C3-CS102,Data Structures and Algorithms,theory,Data Structures:3;Algorithms:2
+C3,C3-CS103,DSA Lab,lab,dsa:3
+C3,C3-CS104,Database Management Systems,theory,sql:2
+C3,C3-CS105,DBMS Lab,lab,sql:3
+C3,C3-CS106,Operating Systems,theory,os:2;linux:1
+C3,C3-CS107,Computer Networks,theory,networking:2
+C3,C3-CS108,OOP and Java,theory,oop:2;java:2
+C3,C3-CS109,Java Lab,lab,java:3;oop:3
+C3,C3-CS110,Web Technology Lab,lab,HTML:3;CSS:3;JS:2
+C3,C3-CS111,Software Engineering,theory,Version Control:1;Unit Testing:1;Technical Writing:1
+C3,C3-CS112,Python Programming,elective,python:1
+C4,C4-CS101,Programming Lab,lab,c:3;c++:3
+C4,C4-CS102,Data Structures,theory,dsa:3
+C4,C4-CS103,DSA Lab,lab,dsa:3
+C4,C4-CS104,Database Management Systems,theory,sql:2
+C4,C4-CS105,DBMS Lab,lab,sql:3
+C4,C4-CS106,Operating Systems,theory,os:3;linux:2
+C4,C4-CS107,Linux Lab,lab,Shell Scripting:3
+C4,C4-CS108,Networks and Cloud,theory,networking:2;cloud:1
+C4,C4-CS109,OOP,theory,oop:3;java:2
+C4,C4-CS110,Java Lab,lab,java:3;oop:3
+C4,C4-CS111,Web Lab,lab,html css:3;javascript:3;rest apis:1
+C4,C4-CS112,Software Engineering Lab,lab,git:3;testing:3;communication:1
+C4,C4-CS113,Python and Statistics,theory,python:2;statistics:2
+C4,C4-CS114,Machine Learning,theory,machine learning:2;linear algebra:2
+C4,C4-CS115,Cloud and DevOps Lab,lab,docker:2;cloud:2;linux:3
+C4,C4-CS116,Data Analysis Lab,lab,python:3;statistics:2

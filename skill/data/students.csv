@@ -1,0 +1,19 @@
+# name,college,role,extras (self-learned skills as skill:level;...)
+name,college,role,extras
+Asha,C1,Software Developer,git:1
+Bharath,C1,Data Analyst,python:1
+Chitra,C1,Web Developer,javascript:1;git:1
+Dev,C1,Software Developer,
+Esha,C1,Data Analyst,python:2;statistics:1
+Farhan,C2,Software Developer,
+Gita,C2,Web Developer,html css:1
+Hari,C2,Data Analyst,
+Ishaan,C3,Software Developer,git:2;docker:1
+Jaya,C3,Data Analyst,python:2
+Kiran,C3,Web Developer,git:2
+Lata,C3,Software Developer,linux:2;git:2
+Manoj,C3,Data Analyst,python:3;statistics:2;machine learning:1
+Nisha,C4,Software Developer,git:3;docker:2;cloud:1
+Omar,C4,Data Analyst,machine learning:2
+Pooja,C4,Web Developer,git:3;cloud:1
+Qadir,C4,Software Developer,
